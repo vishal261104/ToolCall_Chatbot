@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zephyr — AI Weather Assistant</title>
+  <meta name="description" content="Zephyr is a beautiful AI-powered weather chat assistant. Ask about the weather in any city and get real-time results." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+
+  <div class="bg-canvas">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+  <div class="stars" id="stars"></div>
+
+  <div class="app-shell">
+
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="logo">
+          <div class="logo-icon">🌤</div>
+          <span class="logo-text">Zephyr</span>
+        </div>
+      </div>
+
+      <div class="sidebar-section-label">Quick Cities</div>
+      <div class="quick-chips">
+        <button class="chip" data-msg="What's the weather in Tokyo right now?">🗼 Tokyo, Japan</button>
+        <button class="chip" data-msg="How's the weather in New York?">🗽 New York, USA</button>
+        <button class="chip" data-msg="Tell me the weather in Mumbai today.">🌊 Mumbai, India</button>
+        <button class="chip" data-msg="What's the weather like in London?">🎡 London, UK</button>
+        <button class="chip" data-msg="Is it raining in Paris?">🗼 Paris, France</button>
+        <button class="chip" data-msg="Weather in Dubai please.">🏙 Dubai, UAE</button>
+        <button class="chip" data-msg="How cold is it in Moscow?">❄️ Moscow, Russia</button>
+        <button class="chip" data-msg="Current weather in Sydney.">🦘 Sydney, Australia</button>
+      </div>
+
+      <div class="sidebar-footer">
+        <button class="new-chat-btn" id="newChatBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+          </svg>
+          New Conversation
+        </button>
+        <p class="powered-by">Powered by Groq × LLaMA 3.3</p>
+      </div>
+    </aside>
+
+    <main class="chat-container">
+
+      <header class="chat-header">
+        
+        <button class="header-sidebar-btn" id="sidebarToggle" aria-label="Toggle sidebar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/>
+            <line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+        </button>
+        <div class="header-info">
+          <h1 class="header-title">Zephyr</h1>
+          <div class="header-subtitle">
+            <span class="status-dot" id="statusDot"></span>
+            <span id="statusText">Online — Ask me about the weather anywhere</span>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button class="icon-btn" id="clearBtn" title="Clear conversation">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M3 6h18M8 6V4h8v2M19 6l-1 14a2 2 0 01-2 2H8a2 2 0 01-2-2L5 6"/>
+              <line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/>
+            </svg>
+            Clear
+          </button>
+        </div>
+      </header>
+
+      <div class="messages-container" id="messagesContainer">
+        
+        <div class="welcome-screen" id="welcomeScreen">
+          <div class="welcome-icon">🌤️</div>
+          <h2 class="welcome-title">Good to see you!</h2>
+          <p class="welcome-sub">I'm Zephyr, your AI weather companion. Ask me about live weather in any city around the world.</p>
+          <div class="welcome-examples">
+            <span class="example-pill" data-msg="What's the weather in Tokyo?">🗼 Tokyo weather</span>
+            <span class="example-pill" data-msg="Is it raining in London?">🌧 London rain</span>
+            <span class="example-pill" data-msg="How hot is Dubai today?">☀️ Dubai heat</span>
+          </div>
+        </div>
+
+        <div class="messages-list" id="messagesList"></div>
+      </div>
+
+      <div class="input-area">
+        <div class="input-wrapper">
+          <textarea
+            id="userInput"
+            class="chat-input"
+            placeholder="Ask about the weather in any city…"
+            rows="1"
+            aria-label="Type your message"
+          ></textarea>
+          <button class="send-btn" id="sendBtn" aria-label="Send message" disabled>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>
+            </svg>
+          </button>
+        </div>
+        <p class="input-hint">Live data via OpenWeatherMap · <kbd>Enter</kbd> to send · <kbd>Shift+Enter</kbd> for newline</p>
+      </div>
+
+    </main>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
